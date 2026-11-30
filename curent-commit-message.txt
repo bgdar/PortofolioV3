@@ -1,2 +1,15 @@
-add ( commit 10 ) desain 
-- update : update navbar , dan menambahkan navbar relative utnuk mobiel firts
+add ( commit 11 ) update desain  & add some fiture
+- add : di menu projek menambah Menu untuk management halaman
+- add : menambha data Projek Baru 
+- update : penyesuian di projek untuk projek js agar 3D perpektif di aktifkan jika perlua dan juga animasi perputana icon 
+- update : desain box component di update 
+- update : tombol mobile lebih bagus lagi dan sesui desian 
+- update : masalah timpa opacity dan click lebih mudah di projek
+- fix : perbaikan nv bottom di sertifikat
+- update & delete : mengahapus desian puzzel aneh di contack menganti dengan sample box
+- update : penyesuiaan penulisan di tools.html
+- add : menambhakan bio foto for contack
+
+
+
+

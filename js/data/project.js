@@ -18,22 +18,6 @@ export const projectWebs = [
     des: "Aplikasi Rant yakni web dashboard utama",
   },
   {
-    name: "News TI",
-    repo: "https://ti.fst.ar-raniry.ac.id/",
-    img: "https://i.ibb.co.com/yc8ZjdxQ/image.png",
-    tech: ["Svelte", "Sveltekit", "Tailwindcss", "mysql", "bun", "cloudinary"],
-    tech_icon: [
-      "ri-code-s-slash-fill", // Svelte (ikon kode / komponen)
-      "ri-window-fill", // SvelteKit (ikon aplikasi web / framework)
-      "ri-tailwind-css-fill", // Tailwind CSS (tersedia logo resminya)
-      "ri-database-2-fill", // MySQL (ikon database relasional)
-      "ri-terminal-box-fill", // Bun (ikon runtime / CLI)
-      "ri-cloud-fill", // Cloudinary (ikon layanan cloud media)
-    ],
-    lang: "Typescript",
-    des: "Web Berita Prodi Teknologi Informasi UIN ar-raniry",
-  },
-  {
     name: "Daros",
     repo: "https://github.com/bgdar/daros",
     img: "https://i.ibb.co.com/pjzm33pk/daros-webp-projeck.webp",
@@ -78,6 +62,23 @@ export const projectWebs = [
     lang: "Svelte",
     des: "Aplikasi yang menyimpan dan mengelola TASK user",
   },
+  {
+    name: "News TI",
+    repo: "https://ti.fst.ar-raniry.ac.id/",
+    img: "https://i.ibb.co.com/yc8ZjdxQ/image.png",
+    tech: ["Svelte", "Sveltekit", "Tailwindcss", "mysql", "bun", "cloudinary"],
+    tech_icon: [
+      "ri-code-s-slash-fill", // Svelte (ikon kode / komponen)
+      "ri-window-fill", // SvelteKit (ikon aplikasi web / framework)
+      "ri-tailwind-css-fill", // Tailwind CSS (tersedia logo resminya)
+      "ri-database-2-fill", // MySQL (ikon database relasional)
+      "ri-terminal-box-fill", // Bun (ikon runtime / CLI)
+      "ri-cloud-fill", // Cloudinary (ikon layanan cloud media)
+    ],
+    lang: "Typescript",
+    des: "Web Berita Prodi Teknologi Informasi UIN ar-raniry",
+  },
+
 
   {
     name: "Share Hub",
@@ -297,6 +298,15 @@ export const projectBot = [
 ];
 
 export const ProjectEngine = [
+ {
+    name: "DRLang",
+    repo: "https://bgdar.github.io/drlang-web/",
+    img: "",
+    tech: ["rust","LLVM","Inkwell","Rkyv"],
+tech_icon: ["ri-terminal-box-line", "ri-cpu-line", "ri-pen-nib-line", "ri-archive-line"],
+    lang: "rust",
+    des: "Kompilator/bahasa pemborgraman yang berdiri di atas Rust + LLVM dengan syntax minimalis dan kecepatan",
+  },
   {
     name: "Http server",
     repo: "https://github.com/bgdar/Http-server",

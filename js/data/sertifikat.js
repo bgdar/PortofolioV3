@@ -94,3 +94,20 @@ export const hacktiv8Data = {
     downloadUrl: "",
   },
 };
+
+export const coddyData = {
+  1: {
+    title: "Certificate of Completion ( assembly Fundamentals )",
+    eframe: "https://coddy.tech/certifications/swgerC-assembly-J0Ofsw",
+    category: "",
+    date: "25 november 2026",
+    logo: "https://coddy.tech/icons/logo.svg",
+    pdf: "https://drive.google.com/file/d/1hSJbkxN4ctbevK7QMXTsIiytVPOA1uGU/view?usp=sharing",
+    badge: "",
+    icon: "",
+    credential: "",
+      desc: "completing fundamental x86_64 Assembly classes",
+    credential: "",
+    downloadUrl: "https://coddy.tech/certifications/swgerC-assembly-J0Ofsw",
+  },
+};

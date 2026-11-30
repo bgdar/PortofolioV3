@@ -14,9 +14,7 @@
           <p>Pilih untuk melihat detail spesifik lengkap.</p>
         </header>
 
-        <!-- Kategori / Container Horizontal Sertifikat -->
         <section class="certificates-wrapper">
-          <!-- baris 1 -->
           <div class="category-group dicoding-group">
             <h2 class="category-title">
               <i class="ri-code-s-slash-line"></i> Dicoding
@@ -48,6 +46,15 @@
               <!-- isi di javascript -->
             </div>
           </div>
+
+          <div class="category-group coddy-group">
+            <h2 class="category-title">
+              <i class="ri-code-s-slash-line"></i> Coddy
+            </h2>
+            <div class="certificate-track">
+              <!-- isi di javascript -->
+            </div>
+          </div>
         </section>
       </main>
 
@@ -70,7 +77,6 @@
             fill="#334155"
             opacity="0.3"
           />
-
           <!-- Lapisan 2: Gelombang Depan (Sedikit Menumpuk Berbeda Aliran) -->
           <path
             class="wave-front"
@@ -172,8 +178,14 @@
           </a>
         </li>
       </ul>
-      <button id="menu-mobile">
-        <i class="ri-menu-line"></i>
+      <button
+        type="button"
+        id="menu-mobile"
+        aria-label="Buka menu"
+        aria-expanded="false"
+      >
+        <i class="ri-menu-line icon-menu"></i>
+        <!-- <i class="ri-close-line icon-close"></i> -->
       </button>
     </nav>
 

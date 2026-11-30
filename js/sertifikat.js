@@ -1,6 +1,11 @@
 import "../scss/sertifikat.scss";
-import { navbarBtnActive } from "./core/components";
-import { dicodingData, hackerrankData, hacktiv8Data } from "./data/sertifikat";
+import { navbarBtnActive, chageBg } from "./core/components";
+import {
+  coddyData,
+  dicodingData,
+  hackerrankData,
+  hacktiv8Data,
+} from "./data/sertifikat";
 import {
   cardElement,
   handleActionActiveCard,
@@ -18,12 +23,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const hacktiv8Group = document.querySelector("div.hacktiv8-group");
   const Hacktiv8Track = hacktiv8Group.querySelector(".certificate-track");
 
+  const coddyGroup = document.querySelector("div.coddy-group");
+  const coddyTrack = coddyGroup.querySelector(".certificate-track");
+
   // ------------- Group Sertifikat ------------
   const detailSidebar = document.getElementById("detailSidebar");
   const closeSidebarBtn = detailSidebar.querySelector("#closeSidebarBtn");
 
   const navbar = document.querySelector("nav");
+  console.info(navbar);
   const navThemeBtn = navbar.querySelector("li#theme button");
+  console.info(navThemeBtn);
   const btnMenuMobile = navbar.querySelector("#menu-mobile");
 
   // const waveContainer = document.querySelector(".wave-container");
@@ -56,6 +66,10 @@ document.addEventListener("DOMContentLoaded", () => {
     cardElement(Hacktiv8Track, id, data);
   }
 
+  for (const [id, data] of Object.entries(coddyData)) {
+    cardElement(coddyTrack, id, data);
+  }
+
   // menampilkna semua element data sertifikat ----------------
 
   // setelah kartu di masukan
@@ -65,8 +79,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const hackerrankCards = hackerRankTrack.querySelectorAll(".cert-card");
   const hackerrankCardsValid =
     hackerrankCards.length > 0 ? hackerrankCards : null;
+
   const hacktiv8Cards = Hacktiv8Track.querySelectorAll(".cert-card");
   const hacktiv8CardsValid = hacktiv8Cards.length > 0 ? hacktiv8Cards : null;
+
+  const coddyCards = coddyTrack.querySelectorAll(".cert-card");
+  const coddyCardsValid = coddyCards.length > 0 ? coddyCards : null;
 
   handleActionActiveCard(
     hackerrankCardsValid,
@@ -74,7 +92,6 @@ document.addEventListener("DOMContentLoaded", () => {
     SidebarElements,
     detailSidebar,
   );
-
   handleActionActiveCard(
     dicodingCardsValid,
     dicodingData,
@@ -87,6 +104,12 @@ document.addEventListener("DOMContentLoaded", () => {
     SidebarElements,
     detailSidebar,
   );
+  handleActionActiveCard(
+    coddyCardsValid,
+    coddyData,
+    SidebarElements,
+    detailSidebar,
+  );
 
   handleActionDeactiveCard(dicodingCardsValid, detailSidebar, closeSidebarBtn);
   handleActionDeactiveCard(
@@ -94,16 +117,14 @@ document.addEventListener("DOMContentLoaded", () => {
     detailSidebar,
     closeSidebarBtn,
   );
-
   handleActionDeactiveCard(hacktiv8CardsValid, detailSidebar, closeSidebarBtn);
-
+  handleActionDeactiveCard(coddyCardsValid, detailSidebar, closeSidebarBtn);
 
   // addCard(visualisasiGrid, visualisasiData);
   //  NAVBAR SECTION
-  navThemeBtn.addEventListener("click", () => {
-    chageBg();
-  });
+  // navThemeBtn.addEventListener("click", () => {
+  //   chageBg();
+  // });
 
   navbarBtnActive(btnMenuMobile, navbar);
-
 });

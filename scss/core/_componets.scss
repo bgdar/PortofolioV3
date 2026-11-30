@@ -19,12 +19,16 @@
 
 
 @mixin box {
-  box-shadow: 0 0 10px;
-  padding: 10px;
+  box-sizing: border-box;
   width: 100%;
+  padding: 1rem;
   height: 100%;
-  border-radius: 15px;
+  box-shadow: 0 2px 8px color.$card-shadow;
+  border: 1px solid color.$card-border;
+  border-radius: 8px;
 }
+
+
 
 @mixin button {
   padding: 0.4rem;
@@ -70,8 +74,8 @@
           height: 50px;
           border-radius: 40%;
           z-index: 100;
-          background: color.$nebula-purple;
-          border: 1px solid color.$hover-glow;
+          background-color: transparent;
+          border: 1px solid color.$text-primary;
           color: color.$text-primary;
           cursor: pointer;
           font-size: 1.4rem;
@@ -90,12 +94,9 @@
           flex-direction: column;
           gap: 0;
 
-          width: 200px;
           background: rgba(color.$card-bg, 0.85);
-          /* Sedikit transparan untuk efek blur */
           border: 1px solid color.$card-border;
           border-radius: 16px;
-          /* Sudut lebih melengkung modern */
           padding: 0.5rem;
 
           right: 1.5rem;
@@ -110,29 +111,11 @@
           transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
           li {
-            width: 100%;
             list-style: none;
 
             a {
-              display: flex;
-              align-items: center;
-              justify-content: flex-start;
-              /* Teks/Ikon rata kiri */
-              gap: 1rem;
               padding: 0.9rem 1.2rem;
-              width: 100%;
 
-              /* Reset gaya kotak dari desktop agar seragam di dalam panel */
-              background: transparent !important;
-              border: none !important;
-              border-radius: 10px;
-              color: color.$text-secondary;
-              font-size: 1rem;
-              box-shadow: none !important;
-              transform: none !important;
-              transition: all 0.2s ease;
-
-              // Efek Hover / Fokus saat ditekan di mobile
               &:hover,
               &:active {
                 color: color.$text-primary;
@@ -157,27 +140,54 @@
           }
 
           li#theme {
-            width: 100%;
             border: none;
             padding: 0;
+            border-radius: 0;
             background: transparent;
 
             button {
-              display: flex;
-              align-items: center;
-              width: 100%;
-              padding: 0.9rem 1.2rem;
+              padding: 0.8rem 1rem;
               background: transparent;
-              border: none;
-              color: color.$text-secondary;
-              font-size: 1rem;
+              border: 1px solid transparent;
+              border-radius: 10px;
+              font-size: 0.95rem;
               text-align: left;
               cursor: pointer;
-              border-radius: 10px;
+              -webkit-tap-highlight-color: transparent;
+              transition:
+                background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
-              &:hover {
+              i {
+                font-size: 1.2rem;
+                flex-shrink: 0;
+                transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+              }
+
+              &:hover,
+              &:focus-visible {
+                transition:
+                  background-color 0.2s ease,
+                  border-color 0.2s ease,
+                  color 0.2s ease,
+                  transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
                 background: rgba(color.$blue-light, 0.2);
+                border-color: rgba(color.$blue-light, 0.35);
                 color: color.$text-primary;
+
+                i {
+                  transform: rotate(25deg);
+                }
+              }
+
+              &:active {
+                transform: scale(0.97);
+
+                i {
+                  transform: rotate(180deg);
+                }
               }
             }
           }
@@ -259,21 +269,24 @@
 
           transition: all 0.25s ease;
 
-          &:hover,
-          span#info {
-            color: color.$text-primary;
-            background: color.$nebula-purple;
-            border-color: color.$hover-glow;
-            box-shadow: 0 0 10px color.$hover-glow;
-            transform: translateY(-2px);
-            transition: all 0.5s ease-out;
-            // span info aktifkan
-            visibility: visible;
-            opacity: 0.90;
+          // hover hanya untuk perangkat dengan mouse, supaya tidak "menempel" di layar sentuh
+          @media (hover: hover) {
+            &:hover {
+              color: color.$text-primary;
+              background: rgba(color.$nebula-purple, 0.22);
+              border-color: rgba(color.$hover-glow, 0.45);
+              transform: translateY(-3px) scale(1.04);
+            }
           }
 
           &:active {
-            box-shadow: 0 0 12px color.$active-glow;
+            transform: translateY(-1px) scale(0.98);
+            transition-duration: 0.1s;
+          }
+
+          &:focus-visible {
+            outline: 2px solid rgba(color.$hover-glow, 0.8);
+            outline-offset: 2px;
           }
         }
 

@@ -36,6 +36,7 @@ export const dataContact = [
     link: "",
     isManual: false,
   },
+
   {
     clClass: "cv",
     judul: "Curriculum Vitae",
@@ -53,6 +54,22 @@ export const dataContact = [
     isManual: false, // sementara falase , nantik buat fn nya
   },
   {
+    clClass: "duolingo",
+    judul: "Duolingo",
+    des: "platform belajar pada kategory bahasa interaktif berbasis web dan aplikas",
+    some_tag: "",
+    link: "https://www.duolingo.com/profile/bgdaraja",
+    isManual: false,
+  },
+  {
+    clClass: "coddy",
+    judul: "Coddy",
+    des: "platform belajar coding interaktif berbasis web dan aplikas mirip duolingo",
+    some_tag: "",
+    link: "https://coddy.tech/user/daraja?via=share_profile",
+    isManual: false,
+  },
+  {
     clClass: "whatsApp",
     link: "https://wa.me/+6289523135244",
     judul: "WhatsApp",
@@ -61,12 +78,12 @@ export const dataContact = [
     isManual: false,
   },
   // send box di paling bawh
-  {
-    link: "",
-    clClass: "message",
-    judul: "Send Message",
-    des: "",
-    some_tag: "",
-    isManual: true,
-  },
+  // {
+  //   link: "",
+  //   clClass: "message",
+  //   judul: "Send Message",
+  //   des: "",
+  //   some_tag: "",
+  //   isManual: true,
+  // },
 ];

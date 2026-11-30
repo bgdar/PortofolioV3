@@ -36,17 +36,12 @@ body {
   box-sizing: border-box;
 }
 
-/* Animasi Masuk Puzzle */
-@keyframes puzzleFade {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
 
 main {
-  width: 100vw;
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
   background: color.$black-space;
   background-image: linear-gradient(135deg, #000000, #111111, #1f1f1f);
   padding: 60px 20px 160px 20px;
@@ -56,6 +51,7 @@ main {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  overflow-x: hidden;
 
   h2 {
     color: color.$accent-white;
@@ -67,272 +63,382 @@ main {
     text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
   }
 
-  .puzzle {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    width: 100%;
+  #content {
+
+    display: flex;
+    justify-content: center;
+    align-items: center; // Menjaga posisi gambar dan puzzle sejajar secara vertikal
+    justify-content: center;
+    position: relative;
+    max-width: 1200px;
     margin: 0 auto;
-    z-index: 5;
+    padding: 2rem 1rem;
 
-    @media (max-width:type.$MOBILE_VIEW) {
-      grid-template-columns: repeat(1, 1fr);
-      gap: 15px;
-
-      // Paksa semua item puzzle agar memenuhi 1 kolom penuh
-      .pi,
-      .profile,
-      .email,
-      .github,
-      .whatsApp,
-      .instagram,
-      .message {
-        grid-column: span 1 !important;
-      }
-
-      // Atur ulang layout kustom kartu GitHub agar pas di layar kecil
-
-
-      #github {
-        flex-direction: column;
-        text-align: center;
-
-        .gh-info {
-          align-items: center;
-
-          h3 {
-            justify-content: center;
-          }
-        }
-      }
+    @media (max-width: type.$MOBILE_VIEW) {
+      flex-direction: column;
+      gap: 0;
     }
 
-    .piece {
-      background: color.$deep-purple;
-      border: 1px solid color.$nebula-purple;
-      color: color.$lavender;
-      padding: 30px 25px;
-      text-decoration: none;
+    .bio {
+      flex: 0 0 42%; // Mengunci lebar area gambar di 45% pada desktop height: 360px
       position: relative;
-      cursor: pointer;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px color.$gray-shadow;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      opacity: 0;
-      transform: translateY(30px);
-      animation: puzzleFade 0.6s ease forwards;
+      z-index: 1; // Layer paling bawah
+      border-radius: 16px;
+      overflow: hidden;
+      height: 50%;
 
-      h3 {
-        color: color.$accent-white;
-        margin: 0;
-        font-size: 1.25rem;
-        display: flex;
-        align-items: center;
-        gap: 8px;
+      @media (max-width: type.$MOBILE_VIEW) {
+        flex: none;
+        width: 100%;
+        height: auto; // Tinggi gambar di mobile
       }
 
-      p {
-        margin: 0;
-        font-size: 1rem;
-      }
+      img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center top; // Fokus ke bagian atas foto agar wajah tidak tertutup kartu
+        // Memberi sedikit efek gelap agar kartu di atasnya lebih kontras
+        filter: brightness(0.85);
+        transition: transform 0.5s ease, filter 0.5s ease;
 
-      &:hover {
-        transform: translateY(-8px);
-        background: color.$violet-soft;
-        border-color: color.$accent-blue;
-        box-shadow: 0 12px 30px rgba(59, 130, 246, 0.25);
-
-        h3 {
-          color: color.$accent-blue-soft;
+        @media (max-width: type.$MOBILE_VIEW) {
+          height: auto;
+          object-fit: contain;
         }
       }
 
-      /* Efek Tonjolan Puzzle Estetik Sisi Atas/Bawah */
-      &::before,
+      // Efek gradasi halus di sisi kanan gambar agar menyatu dengan background
       &::after {
         content: "";
         position: absolute;
-        background: inherit;
-        border: 1px solid transparent;
-        border-radius: 50%;
-        z-index: 2;
-        transition: background 0.4s;
-      }
+        inset: 0;
+        background: linear-gradient(to right,
+            transparent 50%,
+            rgba(color.$black-space, 0.7) 100%);
+        pointer-events: none;
 
-      &::before {
-        width: 28px;
-        height: 28px;
-        top: -14px;
-        left: 45%;
-      }
-
-      &::after {
-        width: 28px;
-        height: 28px;
-        bottom: -14px;
-        right: 45%;
-      }
-
-      // Loop otomatis untuk delay fade-in animasi item puzzle
-      @for $i from 1 through 8 {
-        &:nth-child(#{$i}) {
-          animation-delay: #{$i * 0.1}s;
+        // Di mobile, ubah gradasi gelap ke bagian bawah (area yang tertimpa kartu)
+        @media (max-width: type.$MOBILE_VIEW) {
+          display: none;
+          background: linear-gradient(to bottom,
+              transparent 40%,
+              rgba(color.$black-space, 0.85) 100%);
         }
       }
     }
 
-    /* Susunan Grid Elemen Anak (Wajib di dalam kelas .puzzle) */
-    .pi,
-    .profile {
-      grid-column: span 1;
-    }
 
-    .email {
-      grid-column: span 2;
-    }
+    .puzzle {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 65%; // Lebar diperbesar karena sebagian masuk ke area gambar
+      margin-left: -120px; // Menarik puzzle ke kiri menimpa gambar
+      position: relative;
+      z-index: 5; // Layer di atas gambar
 
+      @media (max-width: type.$MOBILE_VIEW) {
+        width: 92%; // Sedikit lebih ramping dari gambar agar pinggiran gambar tetap terlihat
+        margin-top: -65%; // Menarik item naik menutupi  bagian bawah gambar
+        width: 100%;
+        margin-left: 0; // Reset overlap di layar HP
+        grid-template-columns: repeat(1, 1fr);
+        gap: 15px;
 
+        .pi,
+        .profile,
+        .email,
+        .github,
+        .whatsApp,
+        .instagram,
+        .message {
+          grid-column: span 1 !important;
+        }
 
-    #github {
-      grid-column: span 2;
-      display: flex;
-      flex-direction: row;
-      justify-content: space-between;
-      text-align: left;
-      align-items: center;
-      gap: 20px;
+        #github {
+          flex-direction: column;
+          text-align: center;
 
-      #gh-avatar {
-        width: 70px;
-        height: 70px;
-        border-radius: 50%;
-        border: 2px solid color.$accent-blue;
-        object-fit: cover;
+          .gh-info {
+            align-items: center;
+
+            h3 {
+              justify-content: center;
+            }
+          }
+        }
       }
 
-      .gh-info {
+      @keyframes fade-up {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+      }
+
+      .piece {
+        @include components.box;
+
+        // OVERRIDE untuk efek mengambang (Glassmorphism & Deep Shadow)
+        background: rgba(color.$deep-purple, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(color.$lavender, 0.12);
+        box-shadow: 0 15px 35px color.$card-shadow;
+
+        position: relative;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        justify-content: center;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 1.75rem 1.5rem;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        color: color.$text-secondary;
+
+        transition:
+          transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.3s ease,
+          box-shadow 0.3s ease,
+          background 0.3s ease;
+
+        animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+
+
+        // @media (max-width: type.$MOBILE_VIEW) {
+        //   background: rgba(color.$deep-purple, 0.15) !important;
+        //   backdrop-filter: none !important;
+        //   -webkit-backdrop-filter: none !important;
+        //   border: 1px solid rgba(color.$accent-white, 0.28);
+        //   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+        //   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+        // }
+        @media (max-width: type.$MOBILE_VIEW) {
+          background: rgba(color.$deep-purple, 0.35);
+          backdrop-filter: blur(4px);
+          text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+          -webkit-backdrop-filter: blur(4px);
+          border: 1px solid rgba(color.$accent-white, 0.22);
+          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        &::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: color.$accent-blue;
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
 
         h3 {
-          justify-content: flex-start;
           margin: 0;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-size: 1.15rem;
+          font-weight: 600;
+          color: color.$text-primary;
+          transition: color 0.3s ease;
         }
 
         p {
-          color: color.$blue-light;
-          font-size: 0.9rem;
           margin: 0;
+          font-size: 0.95rem;
+          line-height: 1.5;
         }
 
-        #gh-link {
-          color: color.$accent-blue-soft;
-          text-decoration: none;
-          font-size: 0.85rem;
-          font-weight: 600;
+        @media (hover: hover) {
+          &:hover {
+            transform: translateY(-6px);
+            background: rgba(color.$violet-soft, 0.92);
+            border-color: rgba(color.$accent-blue, 0.6);
+            box-shadow: 0 18px 36px color.$card-shadow, 0 0 15px rgba(color.$accent-blue, 0.2);
+
+            &::before {
+              transform: scaleX(1);
+            }
+
+            h3 {
+              color: color.$accent-blue-soft;
+            }
+          }
+        }
+
+        &:active {
+          transform: translateY(-1px);
+        }
+
+        &:focus-visible {
+          outline: 2px solid rgba(color.$accent-blue, 0.8);
+          outline-offset: 3px;
+        }
+
+        @for $i from 1 through 8 {
+          &:nth-child(#{$i}) {
+            animation-delay: #{$i * 0.07}s;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          animation: none;
+          transition: none;
+        }
+      }
+
+      /* Susunan Grid Elemen Anak */
+      .pi,
+      .profile {
+        grid-column: span 1;
+      }
+
+      .email {
+        grid-column: span 2;
+      }
+
+      #github {
+        grid-column: span 2;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        align-items: center;
+        gap: 20px;
+
+        #gh-avatar {
+          width: 70px;
+          height: 70px;
+          border-radius: 50%;
+          border: 2px solid color.$accent-blue;
+          object-fit: cover;
+        }
+
+        .gh-info {
           display: flex;
-          align-items: center;
+          flex-direction: column;
           gap: 4px;
 
-          &:hover {
-            text-decoration: underline;
+          h3 {
+            justify-content: flex-start;
+            margin: 0;
           }
-        }
-      }
 
+          p {
+            color: color.$blue-light;
+            font-size: 0.9rem;
+            margin: 0;
+          }
 
-      button {
-        background: color.$accent-blue;
-        border: none;
-        color: color.$accent-white;
-        width: 45px;
-        height: 45px;
-        border-radius: 50%;
-        font-size: 1.3rem;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background 0.3s;
+          #gh-link {
+            color: color.$accent-blue-soft;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
 
-        &:hover {
-          background: color.$accent-blue-soft;
-        }
-      }
-    }
-
-    .whatsApp {
-      grid-column: span 1;
-    }
-
-    .instagram {
-      grid-column: span 1;
-    }
-
-    .message {
-      grid-column: span 2;
-      text-align: left;
-      align-items: stretch;
-
-      .cnt-message {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-
-        h3 {
-          justify-content: flex-start;
-        }
-
-        input,
-        textarea {
-          background: color.$blue-mystic;
-          border: 1px solid color.$nebula-purple;
-          color: color.$accent-white;
-          padding: 12px;
-          border-radius: 6px;
-          outline: none;
-          transition: border-color 0.3s;
-
-          &:focus {
-            border-color: color.$accent-blue-soft;
+            &:hover {
+              text-decoration: underline;
+            }
           }
         }
 
-        textarea {
-          min-height: 80px;
-          resize: vertical;
-        }
-
-        .btn-send {
+        button {
           background: color.$accent-blue;
-          color: color.$accent-white;
           border: none;
-          padding: 12px;
-          border-radius: 6px;
-          font-weight: 600;
+          color: color.$accent-white;
+          width: 45px;
+          height: 45px;
+          border-radius: 50%;
+          font-size: 1.3rem;
           cursor: pointer;
           display: flex;
           align-items: center;
           justify-content: center;
-          gap: 8px;
-          transition: all 0.3s;
+          transition: background 0.3s, box-shadow 0.3s;
 
           &:hover {
             background: color.$accent-blue-soft;
-            box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+            box-shadow: 0 0 12px color.$hover-glow;
+          }
+        }
+      }
+
+      .whatsApp {
+        grid-column: span 1;
+      }
+
+      .instagram {
+        grid-column: span 1;
+      }
+
+      .message {
+        grid-column: span 2;
+        text-align: left;
+        align-items: stretch;
+
+        .cnt-message {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+
+          h3 {
+            justify-content: flex-start;
+          }
+
+          input,
+          textarea {
+            background: rgba(color.$black-space, 0.6); // Lebih gelap agar kontras dengan kartu transparan
+            border: 1px solid color.$nebula-purple;
+            color: color.$accent-white;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.3s;
+
+            &:focus {
+              border-color: color.$accent-blue-soft;
+            }
+          }
+
+          textarea {
+            min-height: 80px;
+            resize: vertical;
+          }
+
+          .btn-send {
+            background: color.$accent-blue;
+            color: color.$accent-white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+
+            &:hover {
+              background: color.$accent-blue-soft;
+              box-shadow: 0 0 15px color.$hover-glow;
+            }
           }
         }
       }
     }
   }
-
-  // Batas Penutup .puzzle
 }
 
 // Batas Penutup main

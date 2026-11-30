@@ -85,7 +85,6 @@
     </main>
 
     <!-- card  yang akan tampil ketika pada tombol details di click  -->
-    <div class="overlayBg"></div>
     <div class="detail-project">
       <h3></h3>
       <img src="" alt="" />
@@ -100,6 +99,11 @@
 
     <nav>
       <ul>
+        <li>
+          <button type="button" id="menu-btn">
+            <i class="ri-settings-3-line"></i>
+          </button>
+        </li>
         <li>
           <a href="index.html" aria-label="Dashboard">
             <i class="ri-home-line"></i>
@@ -122,15 +126,63 @@
         </li>
 
         <li id="theme">
-          <button type="button">theme</button>
+          <button type="button" aria-label="Ganti tema">
+            <i class="ri-contrast-2-line"></i>
+          </button>
         </li>
       </ul>
-      <button id="menu-mobile">
-        <i class="ri-menu-line"></i>
+      <button
+        type="button"
+        id="menu-mobile"
+        aria-label="Buka menu"
+        aria-expanded="false"
+      >
+        <i class="ri-menu-line icon-menu"></i>
+        <!-- <i class="ri-close-line icon-close"></i> -->
       </button>
     </nav>
 
     <!-- overlay untuk popup -->
     <div class="overlayBgPopup"></div>
+    <!-- -------- MENU  -->
+    <div id="menu-popup">
+      <!--  Select Option dengan Section & Selected -->
+      <div>
+        <label class="title" for="pilih-section">Pilih Bagian (Section)</label>
+        <select id="pilih-section" class="custom-select">
+          <optgroup label="Bagian Utama">
+            <option value="dashboard">Dashboard</option>
+            <option value="#web" selected>Web Section</option>
+            <option value="#bot">BotSection</option>
+            <option value="#terminal">BotSection</option>
+          </optgroup>
+          <!-- <optgroup label="Pengaturan Sistem"> -->
+          <!--   <option value="keamanan">Keamanan & Sandi</option> -->
+          <!--   <option value="notifikasi">Notifikasi</option> -->
+          <!-- </optgroup> -->
+        </select>
+      </div>
+      <!-- Tombol On/Off Circle Animated -->
+      <div>
+        <div class="row-between">
+          <label class="title" for="toggle-circle">Mode Animasi Bulat</label>
+          <label class="switch-circle">
+            <input type="checkbox" id="toggle-circle" checked />
+            <span class="slider-circle"></span>
+          </label>
+        </div>
+      </div>
+      <!-- Desktop Tombol On/Off 3D -->
+      <div>
+        <div class="row-between">
+          <label class="title" for="toggle-3d">Sakelar Desktop 3D</label>
+          <label class="switch-3d">
+            <input type="checkbox" id="toggle-3d" />
+            <span class="slider-3d"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <!-- -------- MENU  -->
   </body>
 </html>

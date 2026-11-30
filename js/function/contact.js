@@ -76,50 +76,8 @@ async function getGitHubProfile(ctn, dataCur) {
 
 /*
  * masukin aja send box sama seperti github di pangling bawah
+ * YA UNTUK SEKARANg GAK USAH DULU
  */
-function sendBox(ctn, data) {
-  //Buat div utama (piece message)
-  const pieceDiv = document.createElement("div");
-  pieceDiv.className = "piece message";
-
-  // Buat div isi (cnt-message)
-  const cntDiv = document.createElement("div");
-  cntDiv.className = "cnt-message";
-
-  //Buat tag h3 beserta icon dan teksnya
-  const h3 = document.createElement("h3");
-  const iconH3 = document.createElement("i");
-  iconH3.className = "ri-chat-smile-3-line";
-  h3.appendChild(iconH3);
-  h3.appendChild(document.createTextNode(" Send Message"));
-
-  // Buat input text
-  const input = document.createElement("input");
-  input.type = "text";
-  input.placeholder = "Your name";
-
-  // Buat textarea
-  const textarea = document.createElement("textarea");
-  textarea.placeholder = "Message";
-
-  // Buat button beserta teks dan icon-nya
-  const button = document.createElement("button");
-  button.className = "btn-send";
-  const iconBtn = document.createElement("i");
-  iconBtn.className = "ri-send-plane-fill";
-  button.appendChild(document.createTextNode("Send "));
-  button.appendChild(iconBtn);
-
-  cntDiv.appendChild(h3);
-  cntDiv.appendChild(input);
-  cntDiv.appendChild(textarea);
-  cntDiv.appendChild(button);
-
-  pieceDiv.appendChild(cntDiv);
-
-  ctn.appendChild(pieceDiv);
-}
-
 /*
  * return string
  * data : data looping

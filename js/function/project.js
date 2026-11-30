@@ -1,3 +1,4 @@
+import { ClassProjeckCardTech } from "../constan/projects.js";
 import { getDirectDriveImg } from "../core/components.js";
 
 /**
@@ -5,46 +6,96 @@ import { getDirectDriveImg } from "../core/components.js";
  * projectName : array yang akan di berikan
  * projectGrid : grid container yang menampungnnya
  */
+// export function addProjects(projectName, projectGrid) {
+//   projectName.forEach((v) => {
+//     // buat `tech` mengelilingi element
+//     //
+//     // const cleanImgUrl = getDirectDriveImg(v.img); // sudah migrasi ke imgBB
+//
+//     const tmpl = `<div class="project-card">
+//   <div class="project-card__content">
+//
+//     <div class="project-card__des">
+//     <p class="project-card__name">${v.name}</p>
+//       <div class="project-card__actions">
+//         <a href="${v.repo}" target="_blank" class="btn-repo">
+//           <i class="ri-github-line"></i>
+//         </a>
+//       </div>
+//     </div>
+//
+//     <!--  inisialisasi  tambahkan --scroll-rot: 0deg; dan dll -->
+//     <div class=${ClassProjeckCardTech} data-des="${v.des}" img-path="${v.img}" data-total="${v.tech.length}" style="--total: ${v.tech.length}; --scroll-rot: 0deg;">
+//       ${v.tech
+//         .map(
+//           (t, i) => `
+//         <p class="elm"  data-original-index="${i}" style="--i: ${i + 1};">
+//
+//           <span class="tech-badge">
+//         <i class="${v.tech_icon[i]}" || "ri-code-line ></i>
+//           ${t}</span>
+//
+//         </p>
+//       `,
+//         )
+//         .join("")}
+//     </div>
+//   </div>
+// </div>`;
+//
+//     // style nya di tambhaakn berdasarkan nilai i untuk menentukan di mana letaknya
+//     projectGrid.innerHTML += tmpl;
+//   });
+// }
+const esc = (s = "") =>
+  String(s).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+
 export function addProjects(projectName, projectGrid) {
-  projectName.forEach((v) => {
-    // buat `tech` mengelilingi element
-    //
-    // const cleanImgUrl = getDirectDriveImg(v.img); // sudah migrasi ke imgBB
+  if (!projectGrid) return;
 
-    const tmpl = `<div class="project-card">
-  <div class="project-card__content">
-    
-    <div class="project-card__des">
-    <p class="project-card__name">${v.name}</p>
-      <div class="project-card__actions">
-        <a href="${v.repo}" target="_blank" class="btn-repo">
-          <i class="ri-github-line"></i>
-        </a>
-      </div>
-    </div>
-
-    <!--  inisialisasi  tambahkan --scroll-rot: 0deg; dan dll -->
-    <div class="project-card__tech" data-des="${v.des}" img-path="${v.img}" data-total="${v.tech.length}" style="--total: ${v.tech.length}; --scroll-rot: 0deg;">
-      ${v.tech
+  projectGrid.innerHTML = projectName
+    .map((v) => {
+      const techs = v.tech ?? [];
+      const badges = techs
         .map(
           (t, i) => `
-        <p class="elm"  data-original-index="${i}" style="--i: ${i + 1};">
-
-          <span class="tech-badge">
-        <i class="${v.tech_icon[i]}" || "ri-code-line ></i> 
-          ${t}</span>
-          
-        </p>
-      `,
+          <p class="elm" data-original-index="${i}" style="--i: ${i + 1};">
+            <span class="tech-badge">
+              <i class="${esc(v.tech_icon?.[i] || "ri-code-line")}"></i>
+              ${esc(t)}
+            </span>
+          </p>`,
         )
-        .join("")}
-    </div>
-  </div>
-</div>`;
+        .join("");
 
-    // style nya di tambhaakn berdasarkan nilai i untuk menentukan di mana letaknya
-    projectGrid.innerHTML += tmpl;
-  });
+      return `
+        <div class="project-card">
+          <div class="project-card__content">
+            <div class="project-card__des">
+              <p class="project-card__name">${esc(v.name)}</p>
+              <div class="project-card__actions">
+                <a href="${esc(v.repo)}" target="_blank" rel="noopener noreferrer" class="btn-repo" aria-label="Repository ${esc(v.name)}">
+                  <i class="ri-github-line"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="${ClassProjeckCardTech}"
+                 data-des="${esc(v.des)}" img-path="${esc(v.img)}"
+                 data-total="${techs.length}"
+                 style="--total: ${Math.max(techs.length, 1)}; --scroll-rot: 0deg;">
+              ${badges}
+            </div>
+          </div>
+        </div>`;
+    })
+    .join("");
 }
 
 /**
@@ -160,29 +211,54 @@ export function cntTechRotate(techContainers, scrollVertical, speedRotation) {
   });
 }
 
+const MAX_ROTATE_X = 20;
+const MIN_SCALE = 0.88;
+
 export function mainCntPerspektive3D(main, subElmCard, subElmCardDes) {
-  // Hitung scroll maksimal dengan benar
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   const maxScroll = main.scrollHeight - main.clientHeight;
   if (maxScroll <= 0) return;
 
-  const currentScroll = main.scrollTop; // Gunakan scrollTop, bukan scrollY
-  const scrollRatio = Math.min(currentScroll / maxScroll, 1);
+  const scrollRatio = Math.min(main.scrollTop / maxScroll, 1);
+  const rotate = scrollRatio * MAX_ROTATE_X;
+  const scale = 1 - scrollRatio * (1 - MIN_SCALE);
 
-  const maxRotateX = 20;
-  const minScale = 0.88;
+  main.style.transform = `perspective(1000px) rotateX(${rotate}deg) scale(${scale})`;
 
-  const currentRotate = scrollRatio * maxRotateX;
-  const currentScale = 1 - scrollRatio * (1 - minScale);
-  main.style.transform = ` perspective(1000px) rotateX(${currentRotate}deg) scale(${currentScale})`;
-
-  // set shadows
-  if (subElmCardDes || subElmCard) {
-    subElmCard.forEach((v) => elementShadowPerpestive3D(v, scrollRatio, 7));
-    subElmCardDes.forEach((v) => {
-      elementShadowPerpestive3D(v, scrollRatio, 4);
-    });
-  }
+  subElmCard?.forEach((v) => elementShadowPerpestive3D(v, scrollRatio, 7));
+  subElmCardDes?.forEach((v) => elementShadowPerpestive3D(v, scrollRatio, 4));
 }
+
+export function resetPerspektive3D(main, subElmCard, subElmCardDes) {
+  main.style.removeProperty("transform");
+  // asumsi: elementShadowPerpestive3D menulis style.boxShadow (lihat catatan di bawah)
+  subElmCard?.forEach((v) => v.style.removeProperty("box-shadow"));
+  subElmCardDes?.forEach((v) => v.style.removeProperty("box-shadow"));
+}
+// export function mainCntPerspektive3D(main, subElmCard, subElmCardDes) {
+//   // Hitung scroll maksimal dengan benar
+//   const maxScroll = main.scrollHeight - main.clientHeight;
+//   if (maxScroll <= 0) return;
+//
+//   const currentScroll = main.scrollTop; // Gunakan scrollTop, bukan scrollY
+//   const scrollRatio = Math.min(currentScroll / maxScroll, 1);
+//
+//   const maxRotateX = 20;
+//   const minScale = 0.88;
+//
+//   const currentRotate = scrollRatio * maxRotateX;
+//   const currentScale = 1 - scrollRatio * (1 - minScale);
+//   main.style.transform = ` perspective(1000px) rotateX(${currentRotate}deg) scale(${currentScale})`;
+//
+//   // set shadows
+//   if (subElmCardDes || subElmCard) {
+//     subElmCard.forEach((v) => elementShadowPerpestive3D(v, scrollRatio, 7));
+//     subElmCardDes.forEach((v) => {
+//       elementShadowPerpestive3D(v, scrollRatio, 4);
+//     });
+//   }
+// }
 
 /*
  * maxSteps : jumlah bayangan yang di hasilkan
