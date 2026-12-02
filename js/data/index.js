@@ -2,7 +2,7 @@ export const bgNames = ["bg1", "bg2"];
 
 export const KarirData = [
   {
-    date: "2026-03-22 - 2026-0-0 ",
+    date: "2026-03-22 - 2026-06-22 ",
     judul: "Frelance di LP3H YSPDI ROBBANI BANDA ACEH",
     company: "BPJPH",
     des: "Tim entry data untuk sertifikasi  pelaku usaha",

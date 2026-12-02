@@ -1,5 +1,5 @@
 import { ClassProjeckCardTech } from "../constan/projects.js";
-import { getDirectDriveImg } from "../core/components.js";
+import { esc, getDirectDriveImg } from "../core/components.js";
 
 /**
  * tambah project berdasarkan data
@@ -47,21 +47,14 @@ import { getDirectDriveImg } from "../core/components.js";
 //     projectGrid.innerHTML += tmpl;
 //   });
 // }
-const esc = (s = "") =>
-  String(s).replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
-
 export function addProjects(projectName, projectGrid) {
   if (!projectGrid) return;
 
   projectGrid.innerHTML = projectName
     .map((v) => {
       const techs = v.tech ?? [];
+      const primaryTech = techs[0] ?? "";
+      const primaryIcon = v.tech_icon?.[0] || "ri-code-line";
       const badges = techs
         .map(
           (t, i) => `
@@ -74,8 +67,20 @@ export function addProjects(projectName, projectGrid) {
         )
         .join("");
 
+      const isWebView = v.web.length > 0;
+
       return `
         <div class="project-card">
+${
+  primaryTech
+    ? `
+          <div class="project-card__backdrop" aria-hidden="true">
+            <i class="${esc(primaryIcon)}"></i>
+            <span>${esc(primaryTech)}</span>
+          </div>
+          `
+    : ""
+}
           <div class="project-card__content">
             <div class="project-card__des">
               <p class="project-card__name">${esc(v.name)}</p>
@@ -83,6 +88,15 @@ export function addProjects(projectName, projectGrid) {
                 <a href="${esc(v.repo)}" target="_blank" rel="noopener noreferrer" class="btn-repo" aria-label="Repository ${esc(v.name)}">
                   <i class="ri-github-line"></i>
                 </a>
+                ${
+                  isWebView
+                    ? ` 
+ <a href="${esc(v.repo)}" target="_blank" rel="noopener noreferrer" class="btn-web" aria-label="Web View ${esc(v.name)}">
+<i class="ri-window-fill"></i>
+                </a>
+                `
+                    : ""
+                }
               </div>
             </div>
 

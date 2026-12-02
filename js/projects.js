@@ -127,63 +127,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // // Logika Pengaturan di Dalam #menu-popup
   if (menuPopup) {
-    //   // const updateCircleMode = (isCircleOn) => {
-    //   //   if (techContainers.length > 0) {
-    //   //     techContainers.forEach((container) => {
-    //   //       container.classList.toggle(ClassNonActiveClass, !isCircleOn);
-    //   //     });
-    //   //   }
-    //   };
-    //
-    //   const getMenuValues = () => {
-    //     return {
-    //       section: menuPopup.querySelector("#pilih-section")?.value,
-    //       circleMode: menuPopup.querySelector("#toggle-circle")?.checked,
-    //       desktop3dMode: menuPopup.querySelector("#toggle-3d")?.checked,
-    //     };
-    //   };
-    //
-    //   // Sinkronisasi awal (perbaikan variabel initialValues)
-    //   const initialValues = getMenuValues();
-    //   console.log("Status Awal Menu:", initialValues);
-    //   updateCircleMode(initialValues.circleMode);
-    //
-    //   // Event saat pengaturan diubah
-    //   menuPopup.addEventListener("change", (event) => {
-    //     const target = event.target;
-    //
-    //     if (target.id === "pilih-section") {
-    //       const selectedOption = target.options[target.selectedIndex];
-    //       const groupName = selectedOption.parentElement.label;
-    //       console.log(`Section dipilih: ${target.value} (Grup: ${groupName})`);
-    //
-    //       //  Otomatis scroll jika value diawali tanda '#' (contoh: #web, #bot)
-    //       if (target.value.startsWith("#")) {
-    //         const targetElement = document.querySelector(target.value);
-    //         if (targetElement) {
-    //           targetElement.scrollIntoView({ behavior: "smooth" });
-    //           // menuPopup.classList.remove("active");
-    //           // overlay.classList.remove("active");
-    //           closeAll();
-    //         }
-    //       }
-    //     }
-    //
-    //     if (target.id === "toggle-circle") {
-    //       const status = target.checked ? "ON" : "OFF";
-    //       console.log(`Mode Animasi Bulat: ${status}`);
-    //       updateCircleMode(target.checked);
-    //     }
-    //
-    //     if (target.id === "toggle-3d") {
-    //       const status = target.checked ? "ON" : "OFF";
-    //       console.log(`Sakelar Desktop 3D: ${status}`);
-    //       if (typeof main !== "undefined" && main) {
-    //         main.classList.toggle("dark-theme", target.checked);
-    //       }
-    //     }
-    //   });
-
     updateCircleMode(
       menuPopup.querySelector("#toggle-circle")?.checked ?? true,
     );
@@ -203,7 +146,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (t.id === "toggle-3d") {
         is3DOn = t.checked;
         main.classList.toggle("mode-3d", is3DOn);
-        // TODO: reset style bawaan mainCntPerspektive3D saat OFF
       }
     });
   }
@@ -216,22 +158,6 @@ document.addEventListener("DOMContentLoaded", () => {
   navbarBtnActive(btnMenuMobile, navbar);
   // ------- NAVBAR SECTION
 
-  // Event untuk membuka card (Looping hanya untuk trigger buka)
-  // cardprojects.forEach((card) => {
-  //   card.addEventListener("click", () => {
-  //     detailProject.classList.add("active");
-  //     overlay.classList.add("active");
-  //
-  //     const projectName = card.querySelector("p.project-card__name");
-  //     const projectCard = card.querySelector(`div.${ClassProjeckCardTech}`);
-  //
-  //     heading.textContent = projectName ? projectName.textContent : "";
-  //     img.src = projectCard ? (projectCard.getAttribute("img-path") ?? "") : "";
-  //     description.textContent = projectCard
-  //       ? (projectCard.getAttribute("data-des") ?? "")
-  //       : "";
-  //   });
-  // });
   cardprojects.forEach((card) => {
     card.addEventListener("click", (e) => {
       if (e.target.closest("a, button")) return; // jangan buka detail dari tombol repo/live
@@ -251,38 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  //Event untuk menutup card (Ditaruh di LUAR loop agar lebih bersih dan hemat memori)
-  // const closeCard = () => {
-  //   detailProject.classList.remove("active");
-  //   overlay.classList.remove("active");
-  //
-  //   // hapus konten setelah transisi selesai agar tidak terlihat patah
-  //   setTimeout(() => {
-  //     heading.textContent = "";
-  //     img.src = "";
-  //     description.textContent = "";
-  //   }, 300);
-  // };
-  //
-  // closeBtn.addEventListener("click", closeCard);
-  // overlay.addEventListener("click", closeCard); // K
 
-  // evek overlay pada main
-  // untuk sekarang khusus Desktop , karena HP ada poblem scroll dan banyak makan performance
-  // main.addEventListener("scroll", () => {
-  //   isMainCntScroll = main.scrollTop >= 10;
-  //
-  //   if (!isMainCntScroll) {
-  //     // matiin samapi keluar ke atas kembali
-  //     document.body.style.overflow = "hidden";
-  //   }
-  //
-  //   if (IsDesktop) {
-  //     cntTechRotate(techContainers, main.scrollTop, speedRotation);
-  //
-  //     mainCntPerspektive3D(main, subElmCard, subElmCardDes);
-  //   }
-  // });
 
   const set3D = (on) => {
     is3DOn = on && IsDesktop;

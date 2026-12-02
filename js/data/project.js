@@ -1,10 +1,13 @@
 // pisahkan berdasarkan katagory
 // teh dan tech_icon harus selaras, agar icon nya terlihat
+
+// web : onlibe hosting web
 export const projectWebs = [
   {
     name: "rant dashboard",
     repo: "https://github.com/bgdar/rant",
     img: "",
+    web: "",
     tech: [
       "typerscript",
       "nest.js",
@@ -22,6 +25,7 @@ export const projectWebs = [
     repo: "https://github.com/bgdar/daros",
     img: "https://i.ibb.co.com/pjzm33pk/daros-webp-projeck.webp",
     tech: ["Next.js"],
+    web: "",
     tech_icon: ["ri-javascript-fill"], // Gunakan class Remix Icon yang sesuai
     lang: "Typescript",
     des: "Web simulasi Gnome Desktop",
@@ -30,6 +34,7 @@ export const projectWebs = [
     name: "food SME app",
     repo: "https://github.com/bgdar/food-SME-appa",
     img: "",
+    web: "",
     tech: ["Typescript"],
     tech_icon: ["ri-javascript-fill"],
     lang: "Typescript",
@@ -39,6 +44,7 @@ export const projectWebs = [
     name: "my-bakery",
     repo: "https://github.com/bgdar/myBakery",
     img: "",
+    web: "",
     tech: ["Goravel"],
     tech_icon: ["ri-instance-line"],
     lang: "golang",
@@ -48,6 +54,7 @@ export const projectWebs = [
     name: "package-manages",
     repo: "https://github.com/bgdar/package-manages",
     img: "",
+    web: "",
     tech: ["Svelte", "Bun", "Sqlite"],
     tech_icon: ["ri-javascript-fill", "ri-bread-fill", "ri-database-2-line"],
     lang: "Svelte",
@@ -57,6 +64,7 @@ export const projectWebs = [
     name: "Task-Manager",
     repo: "https://github.com/bgdar/Task-Manager",
     img: "",
+    web: "",
     tech: ["Svelte"],
     tech_icon: ["ri-javascript-fill"],
     lang: "Svelte",
@@ -66,6 +74,7 @@ export const projectWebs = [
     name: "News TI",
     repo: "https://ti.fst.ar-raniry.ac.id/",
     img: "https://i.ibb.co.com/yc8ZjdxQ/image.png",
+    web: "https://ti.fst.ar-raniry.ac.id/",
     tech: ["Svelte", "Sveltekit", "Tailwindcss", "mysql", "bun", "cloudinary"],
     tech_icon: [
       "ri-code-s-slash-fill", // Svelte (ikon kode / komponen)
@@ -79,12 +88,12 @@ export const projectWebs = [
     des: "Web Berita Prodi Teknologi Informasi UIN ar-raniry",
   },
 
-
   {
     name: "Share Hub",
     repo: "https://github.com/bgdar/ShareHub",
     img: "https://i.ibb.co.com/0jzNHcBM/share-hub.png",
 
+    web: "",
     tech: ["Python", "Django"],
     tech_icon: ["ri-python-fill", "ri-django-fill"],
 
@@ -95,6 +104,7 @@ export const projectWebs = [
     name: "Kede kupi",
     repo: "https://github.com/bgdar/kede-kupi",
     img: "",
+    web: "",
     tech: ["Laravel", "php"],
     tech_icon: ["ri-laravel-fill", "ri-php-line"],
     lang: "php",
@@ -104,6 +114,7 @@ export const projectWebs = [
     name: "sibersih",
     repo: "",
     img: "",
+    web: "",
     tech: ["Laravel", "php"],
     tech_icon: ["ri-laravel-fill", "ri-php-line"],
     lang: "php",
@@ -113,6 +124,7 @@ export const projectWebs = [
     name: "Web investais",
     repo: "https://github.com/bgdar/web-investasi",
     img: "https://i.ibb.co.com/mFvghmVh/web-investasi-webp-projeck.webp",
+    web: "",
     tech: ["Golang", "Gin Gonic", "PogressSql", "Html", "Javascript"],
     tech_icon: ["ri-laravel-fill"],
     lang: "php",
@@ -122,6 +134,7 @@ export const projectWebs = [
     name: "E-Learning",
     repo: "https://github.com/bgdar/E-Learning",
     img: "",
+    web: "",
     tech: ["nest.js", "mustache", "typeorm", "argon2"],
     tech_icon: [
       "ri-node-js",
@@ -138,6 +151,7 @@ export const projectGame = [
   {
     name: "Flying Bird",
     repo: "https://github.com/bgdar/flying-bird",
+    web: "",
     img: "https://i.ibb.co.com/SXyBsJVL/fly-bird-webp-projeck.webp",
     tech: ["python", "pygame"],
     tech_icon: ["ri-brush-line", "ri-window-line"],
@@ -148,6 +162,7 @@ export const projectGame = [
     name: "Car Movement",
     repo: "https://github.com/bgdar/web-investasi",
     img: "",
+    web: "https://car-movement-ten.vercel.app/",
     tech: ["Typescript", "canvas"],
     tech_icon: ["ri-javascript-fill", "ri-html5-fill"],
     lang: "Typescript",
@@ -158,6 +173,7 @@ export const projectGame = [
     name: "moster plant ",
     repo: "https://github.com/bgdar/monster-plant",
     img: "https://i.ibb.co.com/MyhzsgYw/monster-plant-webp-projeck.webp",
+    web: "",
     tech: ["Godot"],
     tech_icon: ["ri-brush-line"],
     lang: "godot",
@@ -166,6 +182,7 @@ export const projectGame = [
   {
     name: "Zoombie Slayer",
     repo: "https://github.com/bgdar/zombie-slayer.git",
+    web: "",
     img: "",
     tech: ["Godot"],
     tech_icon: ["ri-brush-line", "ri-window-line"],
@@ -177,6 +194,7 @@ export const projectGame = [
     name: "Text-Base RPG Game",
     repo: "https://bitbucket.org/bgdar/text-base-rpg-game/src/main/",
     img: "https://i.ibb.co.com/r2xnY34H/text-base-rpg-game-webp-projeck.webp",
+    web: "",
     tech: ["Golang"],
     tech_icon: ["ri-instance-line"], // /shell
     lang: "golang",
@@ -190,9 +208,20 @@ export const projectDraws = [
     repo: "https://github.com/bgdar/draws/tree/rust-doppler-visualize",
     img: "https://i.ibb.co.com/whqhWXKf/rust-doggle-visualization-projeck.png",
     tech: ["egui", "eframe"],
+    web: "",
     tech_icon: ["ri-brush-line", "ri-window-line"],
     lang: "rust",
     des: "Visulasis gelombang dengan gelombang ",
+  },
+  {
+    name: "Gargantua ( Black Hole )",
+    repo: "https://github.com/bgdar/gargantua",
+    img: "https://i.ibb.co.com/whqhWXKf/rust-doggle-visualization-projeck.png",
+    tech: ["Typescript", "Html", "Css", "Vite"],
+    web: "https://gargantua-coral.vercel.app/",
+    tech_icon: ["ri-javascript-fill", "ri-html5-fill"],
+    lang: "typerscript",
+    des: "Visulasis simulasi blackHole ",
   },
 ];
 
@@ -201,6 +230,7 @@ export const projectGui = [
     name: "P Share",
     repo: "https://github.com/bgdar/P-share",
     img: "https://i.ibb.co.com/ZzRFWzkv/p-share-webp-projeck.webp",
+    web: "",
     tech: ["python", "kivy", "TinyDb"],
     tech_icon: ["", "ri-window-line", "ri-database-2-fill"],
     lang: "python",
@@ -211,6 +241,7 @@ export const projectGui = [
     name: "paint",
     repo: "https://github.com/bgdar/paint",
     img: "https://i.ibb.co.com/Zz7LknBN/rust-paint-projeck.png",
+    web: "",
     tech: ["egui", "eframe"],
     tech_icon: ["ri-brush-line", "ri-window-line"],
     lang: "rust",
@@ -220,6 +251,7 @@ export const projectGui = [
     name: "web browser",
     repo: "https://github.com/bgdar/web-browser",
     img: "",
+    web: "",
     tech: ["cpp", "Qt"],
     tech_icon: ["", "ri-window-line"],
     lang: "cpp",
@@ -232,6 +264,7 @@ export const projectTerminal = [
     name: "m-shell",
     repo: "https://github.com/bgdar/m-shell",
     img: "",
+    web: "",
     tech: ["rust"],
     tech_icon: ["ri-terminal-box-line"],
     lang: "rust",
@@ -241,6 +274,7 @@ export const projectTerminal = [
     name: "astfetch",
     repo: "https://github.com/bgdar/astfetch",
     img: "https://i.ibb.co.com/ksh6gy6x/astfetch-png-projeck.png",
+    web: "",
     tech: ["golang"],
     tech_icon: ["ri-terminal-box-line"],
     lang: "golang",
@@ -250,6 +284,7 @@ export const projectTerminal = [
     name: "CLI Tools",
     repo: "https://github.com/bgdar/cli-tools",
     img: "https://u514893.imgbb.com/",
+    web: "",
     tech: ["golang"],
     tech_icon: ["ri-terminal-box-line"],
     lang: "golang",
@@ -259,6 +294,7 @@ export const projectTerminal = [
     name: "Otomatisasi Backup",
     repo: "https://github.com/bgdar/Otomatisasi-Backup-",
     img: "",
+    web: "",
     tech: ["shell", "zig", "python"],
     tech_icon: ["ri-terminal-box-line", ""],
     lang: "golang",
@@ -271,25 +307,18 @@ export const projectBot = [
     name: "rant",
     repo: "https://github.com/bgdar/bot-discord/tree/rant",
     img: "",
+    web: "",
     tech: ["pycord"],
     tech_icon: ["ri-discord-line"], // Ikon resmi Discord
     lang: "python",
     des: "Bot discord untuk deteksi kata kata kasar (my tugas akhir )",
-  },
-  {
-    name: "tidy up file",
-    repo: "",
-    img: "",
-    tech: ["zig"],
-    tech_icon: ["ri-flashlight-line"], // /shell
-    lang: "zig",
-    des: "dengan zig pada versi 0.14 , sebuah tools yang merapikan file file ke folder dengan extensi masing masing",
   },
 
   {
     name: "rant",
     repo: "https://github.com",
     img: "",
+    web: "",
     tech: ["python-telegram-bot"],
     tech_icon: ["ri-telegram-2-line"],
     lang: "python",
@@ -298,12 +327,18 @@ export const projectBot = [
 ];
 
 export const ProjectEngine = [
- {
+  {
     name: "DRLang",
     repo: "https://bgdar.github.io/drlang-web/",
     img: "",
-    tech: ["rust","LLVM","Inkwell","Rkyv"],
-tech_icon: ["ri-terminal-box-line", "ri-cpu-line", "ri-pen-nib-line", "ri-archive-line"],
+    web: "https://bgdar.github.io/drlang-web/",
+    tech: ["rust", "LLVM", "Inkwell", "Rkyv"],
+    tech_icon: [
+      "ri-terminal-box-line",
+      "ri-cpu-line",
+      "ri-pen-nib-line",
+      "ri-archive-line",
+    ],
     lang: "rust",
     des: "Kompilator/bahasa pemborgraman yang berdiri di atas Rust + LLVM dengan syntax minimalis dan kecepatan",
   },
@@ -311,6 +346,7 @@ tech_icon: ["ri-terminal-box-line", "ri-cpu-line", "ri-pen-nib-line", "ri-archiv
     name: "Http server",
     repo: "https://github.com/bgdar/Http-server",
     img: "",
+    web: "",
     tech: ["zig"],
     tech_icon: ["ri-global-line"],
     lang: "zig",
@@ -321,6 +357,7 @@ tech_icon: ["ri-terminal-box-line", "ri-cpu-line", "ri-pen-nib-line", "ri-archiv
     name: "Qrcode",
     repo: "https://i.ibb.co.com/bM7SmBCx/qrcode-projeck.png",
     img: "",
+    web: "",
     tech: ["rust", "java"],
     tech_icon: ["ri-settings-5-line"],
     lang: "rust",

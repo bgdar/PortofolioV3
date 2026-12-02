@@ -49,6 +49,14 @@ export function getDirectDriveImg(url) {
 
   return `https://drive.google.com/thumbnail?id=${url.substring(indexFist, indexlast)}`;
 }
+export const esc = (s = "") =>
+  String(s).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
 
 /*
  * function active buttom mobile saat di clik

@@ -1,3 +1,4 @@
+@use 'sass:color' as coreColor;
 @use "core/color" as color;
 @use "core/componets" as components;
 
@@ -12,20 +13,23 @@
     padding: 0 1rem;
 
     h2 {
+      position: relative;
+      display: inline-block;
       font-size: 2.25rem;
       font-weight: 700;
-      color: #fff;
-      letter-spacing: -0.05em;
-      margin-bottom: 0.5rem;
-      background: linear-gradient(45deg, #fff, $accent-color);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: color.$text-primary;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 0 0.85rem;
+
     }
 
     p {
+      max-width: 540px;
+      margin: 0 auto;
       font-size: 1rem;
-      color: $text-muted;
-      // font-family: 'Courier New', Courier, monospace; // Kesan TUI/Code
+      line-height: 1.6;
+      color: color.$text-secondary;
     }
   }
 
@@ -36,36 +40,58 @@
 @mixin projects_grid($card-bg, $border-color, $accent-color, $text-muted) {
 
   .project-card {
-    border: 1px solid rgba($border-color, 0.3);
+    border: 1px solid color.$nebula-purple;
     border-radius: 16px;
-    backdrop-filter: blur(12px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
-    background: rgba($card-bg, 0.6);
+    background: color.$card-bg;
     overflow: hidden;
 
+    box-shadow:
+      inset 0 1px 0 0 color.$violet-soft,
+      0 12px 28px -8px color.$card-shadow;
 
+    &__backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 1rem 1.25rem;
+      gap: 0.5rem;
+      color: color.$blue-light;
+      opacity: 0.08;
+      transform: rotate(-12deg) scale(1.15);
+      transform-origin: bottom right;
+      transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
-    /*Hilangkan border biasa, ganti dengan border 3D menggunakan box-shadow */
+      i {
+        font-size: 4.5rem;
+        line-height: 1;
+      }
 
-    &:hover {
-      --lift: -8px;
-      // transform: translateY(-8px);
-      border-color: $accent-color;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba($accent-color, 0.2);
-
-      // Menghentikan/memperlambat putaran orbit saat di-hover agar mudah dibaca
-      .__tech {
-        animation-play-state: paused;
+      span {
+        font-size: 2.25rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        text-transform: uppercase;
+        white-space: nowrap;
       }
     }
+
+
 
     &__content {
       padding: 2rem 1.5rem;
       position: relative;
+      z-index: 1;
       min-height: 280px; // Beri ruang vertikal yang cukup
       display: flex;
       flex-direction: column;
@@ -76,7 +102,7 @@
     &__name {
       font-size: 1.35rem;
       font-weight: 700;
-      color: #fff;
+      color: color.$text-primary;
       margin-bottom: 1.5rem;
       text-align: center;
       letter-spacing: 0.5px;
@@ -84,15 +110,15 @@
     }
 
     &__des {
-      font-size: 0.85rem; // Sedikit diperkecil agar muat teks deskripsi
+      font-size: 0.85rem;
       color: color.$text-primary;
       line-height: 1.4;
       width: 160px;
       height: 160px;
       border-radius: 50%;
       cursor: pointer;
-      border: 1px solid rgba($border-color, 0.3); // Dibuat agak transparan agar elegan
-      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid color.$nebula-purple;
+      background: color.$deep-purple;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -102,16 +128,31 @@
       box-sizing: border-box;
       z-index: 2;
 
-      /* Final soft shadow for realism */
+      box-shadow:
+        inset 0 1px 0 0 color.$violet-soft,
+        0 10px 24px -6px color.$card-shadow;
+      transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.25s ease;
 
-
-      &:hover {
-        border-color: #fff;
-        border-style: solid;
-        box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+      .project-card__name {
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: color.$text-primary;
+        margin: 0;
       }
 
-
+      &:hover {
+        background: color.$violet-soft;
+        border-color: color.$blue-light;
+        border-style: solid;
+        transform: translateY(-2px);
+        box-shadow:
+          inset 0 1px 0 0 color.$blue-light,
+          0 14px 28px -6px color.$gray-shadow;
+      }
     }
 
     &__actions {
@@ -119,31 +160,49 @@
       margin-top: 1rem;
       display: flex;
       gap: 12px;
-      /* Memastikan elemen anak bisa menonjol keluar dari bidang 3D */
       transform-style: preserve-3d;
 
+      .btn-web {
+        &:hover {
+          background: color.$accent-blue;
+          color: color.$btn-primary-text;
+          box-shadow:
+            0 0 0 1px color.$accent-blue-soft,
+            0 5px 0 0 coreColor.adjust(color.$accent-blue, $lightness: -20%),
+            0 15px 25px color.$card-shadow;
+        }
+
+        &:active {
+          box-shadow:
+            0 0 0 1px color.$accent-blue,
+            0 1px 0 0 coreColor.adjust(color.$accent-blue, $lightness: -20%),
+            0 4px 6px color.$gray-shadow;
+        }
+      }
+
       .btn-repo,
-      .btn-live {
+      .btn-live,
+      .btn-web {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         width: 42px;
         height: 42px;
-        background: rgba(255, 255, 255, 0.1);
+        background: color.$blue-mystic;
         /* Sedikit lebih tebal agar terlihat */
         color: color.$accent-white;
         border-radius: 50%;
+        text-decoration: none;
 
-        /*Hilangkan border biasa, ganti dengan border 3D menggunakan box-shadow */
         border: none;
 
         /* Bayangan berlapis: cincin putih halus + ketebalan tombol (3px) + bayangan jatuh di lantai */
         box-shadow:
           0 0 0 1px color.$violet-soft,
           /* Cincin luar tipis */
-          0 3px 0 0 color.$blue-light,
+          0 3px 0 0 color.$nebula-purple,
           /* Ketebalan tombol fisik (menonjol 3px) */
-          0 8px 15px rgba(0, 0, 0, 0.4);
+          0 8px 15px color.$card-shadow;
         /* Bayangan lembut di bawah tombol */
 
         /* Berikan jarak translasi Z agar benar-benar melayang di atas kartu */
@@ -152,16 +211,17 @@
         /* Transisi pegas (bouncy) */
 
         &:hover {
-          background: $accent-color;
-          color: #000;
+          background: color.$accent-white;
+          color: color.$black-space;
 
           transform: translateZ(25px) scale(1.05);
 
           /* Bayangan tebal mengikuti tinggi tombol + bayangan lantai menjauh & kabur */
           box-shadow:
-            0 0 0 1px rgba($accent-color, 0.2) 0 5px 0 0 darknav($accent-color),
+            0 0 0 1px color.$lavender,
+            0 5px 0 0 color.$blue-light,
             /* Ketebalan tombol jadi 5px (gunakan warna versi gelap dari aksen) */
-            0 15px 25px rgba(0, 0, 0, 0.5);
+            0 15px 25px color.$card-shadow;
         }
 
         &:active {
@@ -170,14 +230,12 @@
 
           /* Ketebalan mengecil, bayangan lantai mendekat */
           box-shadow:
-            0 0 0 1px $accent-color,
-            0 1px 0 0 darknav($accent-color),
+            0 0 0 1px color.$accent-white,
+            0 1px 0 0 color.$blue-light,
             /* Sisa ketebalan tinggal 1px */
-            0 4px 6px rgba(0, 0, 0, 0.6);
+            0 4px 6px color.$gray-shadow;
         }
       }
-
-
 
       @media screen and (max-width: 740px) {
         z-index: 1;
@@ -185,33 +243,40 @@
         transform: none;
 
         .btn-repo,
-        .btn-live {
+        .btn-live,
+        .btn-web {
           transform: none;
 
           &:hover {
-            background: $accent-color;
-            color: #000;
+            background: color.$accent-white;
+            color: color.$black-space;
             transform: none;
             box-shadow:
-              0 0 0 1px $accent-color,
-              0 5px 0 0 darknav($accent-color),
-              0 15px 25px rgba(0, 0, 0, 0.5);
+              0 0 0 1px color.$lavender,
+              0 5px 0 0 color.$blue-light,
+              0 15px 25px color.$card-shadow;
           }
 
           &:active {
-            /* Saat diklik: tombol amblas ke bawah mendekati permukaan kartu */
-            transform: translateZ(5px) scale(0.98);
+            transform: scale(0.96);
 
-            /* Ketebalan mengecil, bayangan lantai mendekat */
             box-shadow:
-              0 0 0 1px $accent-color,
-              0 1px 0 0 darknav($accent-color),
+              0 0 0 1px color.$accent-white,
+              0 1px 0 0 color.$blue-light,
               /* Sisa ketebalan tinggal 1px */
-              0 4px 6px rgba(0, 0, 0, 0.6);
+              0 4px 6px color.$gray-shadow;
           }
         }
-      }
 
+        .btn-web:hover {
+          background: color.$accent-blue;
+          color: color.$btn-primary-text;
+          box-shadow:
+            0 0 0 1px color.$accent-blue-soft,
+            0 5px 0 0 coreColor.adjust(color.$accent-blue, $lightness: -20%),
+            0 15px 25px color.$card-shadow;
+        }
+      }
     }
 
 
@@ -222,17 +287,23 @@
       transform: translate(-50%, -50%);
       width: 0;
       height: 0;
-      z-index: 1; // Di belakang tombol aksi agar tombol tetap bisa diklik
+      z-index: 1;
 
       .tech-badge {
         font-size: 0.7rem;
-        background: #161b22; // Warna background solid gelap agar teks terbaca telak
-        color: #fff;
+        background: color.$deep-purple; // Warna background solid gelap agar teks terbaca telak
+        color: color.$text-primary;
         padding: 0.3rem 0.8rem;
         border-radius: 6px; // Kotak sedikit tumpul terlihat lebih profesional dibanding pill
-        border: 1px solid rgba($accent-color, 0.3);
+        border: 1px solid color.$blue-mystic;
         white-space: nowrap;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        box-shadow:
+          inset 0 1px 0 0 color.$violet-soft,
+          0 4px 10px color.$card-shadow;
+        transition: background-color 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease,
+          box-shadow 0.2s ease;
       }
 
       p.elm {
@@ -242,6 +313,16 @@
         left: 50%;
         // Jarak orbit diperlebar sedikit (120px) agar tidak menabrak lingkaran utama yang berukuran 160px
         transform: translate(-50%, -50%) rotate(calc((var(--i) * (360deg / var(--total))) + var(--scroll-rot, 0deg))) translate(120px) rotate(calc((var(--i) * (-360deg / var(--total))) - var(--scroll-rot, 0deg)));
+        transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+
+        &:hover .tech-badge {
+          background: color.$violet-soft;
+          border-color: color.$accent-blue;
+          color: color.$accent-white;
+          box-shadow:
+            inset 0 1px 0 0 color.$blue-light,
+            0 6px 14px color.$card-shadow;
+        }
       }
     }
 

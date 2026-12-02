@@ -83,12 +83,18 @@ body {
     }
   }
 
+
   h4 {
     text-align: center;
-    letter-spacing: 1px;
-    color: color.$text-primary;
-    text-shadow: 0 0 10px color.$text-primary;
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    color: color.$text-secondary;
   }
+
+
 
   // bg yang belakang
   @include components.bgOverlay;
@@ -250,14 +256,108 @@ body {
   }
 
   button#btn-center {
-    cursor: pointer;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    cursor: ew-resize;
     background-color: transparent;
+    color: color.$text-secondary;
     width: 20px;
     height: 100vh;
+    flex-shrink: 0;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: color 0.2s ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background-color: color.$nebula-purple;
+      transition: background-color 0.2s ease, width 0.2s ease;
+    }
+
+    i {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background-color: color.$deep-purple;
+      border: 1px solid color.$nebula-purple;
+      box-shadow:
+        inset 0 1px 0 0 color.$violet-soft,
+        0 4px 10px color.$card-shadow;
+      font-size: 0.95rem;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    &:hover {
+      color: color.$text-primary;
+
+      &::before {
+        background-color: color.$blue-light;
+      }
+
+      i {
+        background-color: color.$violet-soft;
+        border-color: color.$blue-light;
+        color: color.$accent-white;
+        transform: scale(1.05);
+      }
+    }
+
+    &:active {
+      color: color.$accent-white;
+
+      &::before {
+        width: 2px;
+        background-color: color.$accent-blue;
+      }
+
+      i {
+        background-color: color.$accent-blue;
+        border-color: color.$accent-blue-soft;
+        color: color.$btn-primary-text;
+        transform: scale(0.96);
+      }
+    }
 
     @media screen and (max-width: 1000px) {
+      cursor: ns-resize;
       height: 20px;
       width: 100vw;
+
+      // Rotasi garis pembatas menjadi horizontal mengikuti arah tarik atas-bawah
+      &::before {
+        top: 50%;
+        bottom: auto;
+        left: 0;
+        right: 0;
+        width: auto;
+        height: 1px;
+        transform: translateY(-50%);
+      }
+
+      &:active::before {
+        width: auto;
+        height: 2px;
+      }
 
       touch-action: none;
       /* Blokir scroll/zoom bawaan browser pada tombol */
@@ -493,6 +593,8 @@ body {
         margin: 40px auto;
         padding: 0 20px;
 
+
+
         .info-card {
           width: 100%;
         }
@@ -500,7 +602,7 @@ body {
         .motivation-slider {
           display: flex;
           flex-direction: column;
-          gap: 6px;
+          gap: 10px;
 
           .quote-item,
           .quote-sub {
@@ -508,26 +610,28 @@ body {
 
             padding: 18px 22px;
 
-            border: 2px solid color.$card-border;
-            border-radius: 18px;
+            border: 1px solid color.$card-border;
+            border-radius: 16px;
 
-            background: rgba(255, 255, 255, .05);
+            background: color.$card-bg;
             backdrop-filter: blur(12px);
 
-            color: #f5f5f5;
+            color: color.$text-secondary;
 
             line-height: 1.7;
             font-size: 1rem;
             font-weight: 500;
 
             box-shadow:
-              0 12px 24px rgba(0, 0, 0, .15);
+              inset 0 1px 0 0 color.$violet-soft,
+              0 10px 24px -8px color.$card-shadow;
 
             transition:
-              transform .28s ease,
-              box-shadow .28s ease,
-              border-color .28s ease,
-              background .28s ease;
+              transform .24s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow .24s ease,
+              border-color .24s ease,
+              background-color .24s ease,
+              color .24s ease;
 
             cursor: default;
 
@@ -543,11 +647,11 @@ body {
               left: 0;
 
               width: 100%;
-              height: 2px;
+              height: 1px;
 
               background: linear-gradient(90deg,
                   transparent,
-                  rgba(255, 255, 255, .5),
+                  color.$violet-soft,
                   transparent);
             }
 
@@ -559,49 +663,61 @@ body {
               right: 18px;
               top: 10px;
               font-size: 2rem;
-              color: rgba(255, 255, 255, .08);
+              color: color.$blue-mystic;
+              opacity: 0.45;
+              pointer-events: none;
+              transition: opacity .24s ease, color .24s ease;
             }
 
             &:hover,
             &:focus,
             &:active {
               transform-origin: center;
-              transform:
-                perspective(800px) rotateX(2deg) rotateY(-2deg) translate(-10px, -10px) scale(1.03);
+              transform: translateY(-3px);
 
-              border-color: color.$nebula-purple;
+              border-color: color.$blue-light;
 
-              background: color.$hover-glow;
+              background: color.$violet-soft;
+              color: color.$text-primary;
               box-shadow:
-                0 20px 35px rgba(0, 0, 0, .28),
-                0 0 18px rgba(95, 199, 255, .25);
+                inset 0 1px 0 0 color.$blue-light,
+                0 16px 30px -10px color.$card-shadow;
 
               z-index: 10;
+
+              &::after {
+                color: color.$text-secondary;
+                opacity: 0.7;
+              }
             }
           }
 
           .highlight-1 {
-            border-left: 6px solid color.$text-secondary;
+            border-left: 3px solid color.$text-secondary;
+            color: color.$text-primary;
           }
 
           .highlight-2 {
-            border-left: 6px solid color.$accent-red;
+            border-left: 3px solid color.$blue-light;
+            color: color.$text-primary;
           }
 
           .quote-sub-group {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 10px;
           }
 
           .quote-sub {
             font-size: .95rem;
-            opacity: .9;
+            background: color.$gray-shadow;
+            color: color.$text-secondary;
           }
 
           .focus {
-            border-left: 6px solid color.$blue-light;
-            font-weight: 700;
+            border-left: 3px solid color.$accent-blue;
+            background: color.$deep-purple;
+            font-weight: 600;
             color: color.$text-primary;
           }
         }
@@ -618,12 +734,23 @@ body {
           margin: 0 auto;
 
           .section-title {
+            position: relative;
             text-align: center;
-            margin-bottom: 60px;
+            margin: 0 auto 60px;
             color: color.$text-primary;
             font-size: 2.2rem;
-            letter-spacing: 1px;
-            text-shadow: 0 0 10px color.$hover-glow;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+
+            &::after {
+              content: "";
+              display: block;
+              width: 48px;
+              height: 2px;
+              margin: 0.75rem auto 0;
+              border-radius: 999px;
+              background: color.$blue-light;
+            }
           }
         }
 
@@ -637,15 +764,15 @@ body {
           &::after {
             content: "";
             position: absolute;
-            width: 3px;
+            width: 2px;
             background: linear-gradient(to bottom,
-                color.$accent-blue,
-                color.$accent-red,
+                color.$violet-soft,
+                color.$blue-mystic 65%,
                 transparent);
             top: 0;
             bottom: 0;
             left: 50%;
-            margin-left: -1.5px;
+            margin-left: -1px;
             z-index: 1;
           }
         }
@@ -663,7 +790,7 @@ body {
             text-align: right;
 
             .timeline-dot {
-              right: -8px;
+              right: -7px;
             }
           }
 
@@ -673,28 +800,28 @@ body {
             text-align: left;
 
             .timeline-dot {
-              left: -8px;
+              left: -7px;
             }
           }
 
           .timeline-dot {
-            width: 16px;
-            height: 16px;
-            background-color: color.$accent-white;
-            border: 3px solid color.$accent-blue;
+            width: 14px;
+            height: 14px;
+            background-color: color.$deep-purple;
+            border: 2px solid color.$blue-light;
             position: absolute;
             border-radius: 50%;
             top: 25px;
-            box-shadow: 0 0 10px color.$hover-glow;
-            transition: all 0.3s ease;
+            box-shadow: 0 0 0 3px color.$black-space;
+            transition: all 0.25s ease;
           }
 
           .timeline-date {
-            font-weight: 700;
-            color: color.$accent-blue-soft;
+            font-weight: 600;
+            color: color.$text-secondary;
             margin-bottom: 10px;
-            font-size: 1.1rem;
-            letter-spacing: 0.5px;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
             display: block;
           }
 
@@ -702,46 +829,51 @@ body {
             padding: 24px;
             background-color: color.$card-bg;
             border: 1px solid color.$card-border;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px color.$card-shadow;
+            border-radius: 14px;
+            box-shadow:
+              inset 0 1px 0 0 color.$violet-soft,
+              0 10px 26px -8px color.$card-shadow;
             text-align: left; // Menjaga teks di dalam kartu tetap rata kiri
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
 
             h3 {
-              font-size: 1.25rem;
+              font-size: 1.2rem;
               color: color.$text-primary;
               margin-bottom: 6px;
               font-weight: 600;
             }
 
             .company {
-              font-size: 0.95rem;
-              color: color.$text-secondary;
+              font-size: 0.92rem;
+              color: color.$blue-light;
               font-weight: 500;
               margin-bottom: 12px;
             }
 
             p {
               font-size: 0.9rem;
-              line-height: 1.6;
-              color: color.$blue-light;
+              line-height: 1.65;
+              color: color.$text-secondary;
+              margin: 0;
             }
           }
 
           // 7. Efek Interaksi Hover (Satu Kesatuan)
           &:hover {
             .timeline-dot {
-              background-color: color.$accent-red;
-              border-color: color.$accent-red-soft;
-              transform: scale(1.3);
-              box-shadow: 0 0 15px color.$active-glow;
+              background-color: color.$text-primary;
+              border-color: color.$accent-white;
+              transform: scale(1.2);
+              box-shadow: 0 0 0 3px color.$black-space;
             }
 
             .timeline-content {
               transform: translateY(-4px);
-              border-color: color.$blue-mystic;
+              border-color: color.$blue-light;
               background-color: color.$violet-soft;
-              box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9);
+              box-shadow:
+                inset 0 1px 0 0 color.$blue-light,
+                0 16px 32px -10px color.$card-shadow;
             }
           }
         }
@@ -766,7 +898,7 @@ body {
               text-align: left;
 
               .timeline-dot {
-                left: 12px;
+                left: 13px;
               }
             }
           }

@@ -5,6 +5,7 @@
 //   wave.y = canvas.height / 2; // Perbarui titik tengah saat layar berubah ukuran
 // }
 
+import { esc } from "../core/components";
 import { daftarBulan, daftarHari } from "../data";
 
 export function cv(perent) {
@@ -90,23 +91,24 @@ export function waveDraw(waveRight, ctx, canvas) {
 
 // ------------ Funtion Inisialiasi Web end --------
 function paralaxBg() {}
-
 export function addTimeKarir(timelineContainer, data) {
-  data.forEach((value) => {
-    const tmpl = `<div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-date">${value.date}</div>
-                <div class="timeline-content">
-                    <h3>Senior ${value.judul}</h3>
-                    <h4 class="company">${value.company}</h4>
-                    <p>${value.des}</p>
-                </div>
-            </div>`;
+  if (!timelineContainer || !Array.isArray(data)) return;
 
-    timelineContainer.innerHTML += tmpl;
-  });
+  timelineContainer.innerHTML = data
+    .map(
+      (value) => `
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">${esc(value.date)}</div>
+        <div class="timeline-content">
+          <h3>Senior ${esc(value.judul)}</h3>
+          <h4 class="company">${esc(value.company)}</h4>
+          <p>${esc(value.des)}</p>
+        </div>
+      </div>`,
+    )
+    .join("");
 }
-
 /*
  * buat manual footer dengan createElement , jika dengan innerHTML akan mereload Element
  */
