@@ -42,12 +42,68 @@ export function cv(perent) {
   });
 }
 
+export function animateSignatureOnLoad(containerSelector = ".ttd-container") {
+  const container = document.querySelector(containerSelector);
+  if (!container) return;
+
+  const strokes = [
+    { el: container.querySelector("#svg_9"), duration: 1.6, delay: 0 },
+    { el: container.querySelector("#svg_79"), duration: 0.55, delay: 1.55 },
+  ].filter((item) => Boolean(item.el));
+
+  if (!strokes.length) return;
+
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  strokes.forEach(({ el, duration, delay }) => {
+    const length = Math.ceil(el.getTotalLength());
+    el.style.strokeDasharray = `${length}`;
+
+    if (prefersReduced) {
+      el.style.transition = "none";
+      el.style.strokeDashoffset = "0";
+      return;
+    }
+
+    el.style.transition = "none";
+    el.style.strokeDashoffset = `${length}`;
+
+    void el.getBoundingClientRect();
+
+    requestAnimationFrame(() => {
+      el.style.transition = `stroke-dashoffset ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, stroke 0.3s ease`;
+      el.style.strokeDashoffset = "0";
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  animateSignatureOnLoad();
+});
+
 // funciton untuk menggambar gelombang di canvas
 export function waveDraw(waveRight, ctx, canvas) {
+  if (!canvas || !ctx || !waveRight) return;
+
   // Variabel untuk menggerakkan waktu/animasi
   let increment = waveRight.frequency;
 
-  // Fungsi untuk menyesuaikan ukuran canvas dengan layar monitor secara otomatis
+  // Fungsi untuk menyesuaikan ukuran canvas dengan ukuran elemen #visual secara otomatis
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const width = Math.max(1, Math.floor(rect.width));
+    const height = Math.max(1, Math.floor(rect.height));
+
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+  }
+
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
 
   // Fungsi Utama untuk Menggambar Animasi (Looping)
   function animate() {
@@ -56,28 +112,31 @@ export function waveDraw(waveRight, ctx, canvas) {
     // Bersihkan canvas pada setiap frame agar tidak menumpuk
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    const centerY = canvas.height / 2;
+    const maxAmplitude = Math.max(8, canvas.height * 0.35);
+    const amplitude = Math.min(waveRight.amplitude, maxAmplitude);
+
     // Membuat warna gradasi linear (Cyan ke Ungu Neon) untuk garis gelombang
     const gradient = ctx.createLinearGradient(0, 0, canvas.width, 0);
     gradient.addColorStop(0, "#141414");
     gradient.addColorStop(0.5, "#3b82f6");
     gradient.addColorStop(1, "#cfcfcf");
 
-    // Mulai menggambar jalur garis gelombang
+    // Mulai menggambar jalur garis gelombang tepat di tengah vertikal
     ctx.beginPath();
-    ctx.moveTo(0, canvas.height / 2);
+    ctx.moveTo(0, centerY);
 
-    // Looping koordinat X dari ujung kiri ke ujung kanan layar
-    for (let i = 0; i < canvas.width; i++) {
-      // Rumus Matematika Gelombang Sinus
+    // Looping koordinat X dari ujung kiri ke ujung kanan canvas
+    for (let i = 0; i <= canvas.width; i++) {
+      // Rumus Matematika Gelombang Sinus berpusat di centerY
       const yCoord =
-        waveRight.y +
-        Math.sin(i * waveRight.length + increment) * waveRight.amplitude;
-      ctx.lineTo(i, yCoord * 4);
+        centerY + Math.sin(i * waveRight.length + increment) * amplitude;
+      ctx.lineTo(i, yCoord);
     }
 
     // Pengaturan gaya garis
     ctx.strokeStyle = gradient; // Menerapkan warna gradasi
-    ctx.lineWidth = 4; // Ketebalan garis gelombang
+    ctx.lineWidth = 6; // Ketebalan garis gelombang
     ctx.lineCap = "round"; // Ujung garis membulat halus
     ctx.stroke(); // Gambar garis ke layar
 
@@ -88,7 +147,6 @@ export function waveDraw(waveRight, ctx, canvas) {
   // Mulai jalankan animasi
   animate();
 }
-
 // ------------ Funtion Inisialiasi Web end --------
 function paralaxBg() {}
 export function addTimeKarir(timelineContainer, data) {

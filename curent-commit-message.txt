@@ -1,6 +1,8 @@
-add ( commit 12 ) [ MAINTENENCE ]  update desain 
-- update : update desian projek lebih soft dan menambahkan data baru 
-- update  : update desain index , update penyesuian desian yg sebelumnya glow + warna warni menjadi lebih spesifik 
-- fix : perbaiki scrolll overflow y di html , sekarang sudah ada batasan sehingga konsisten warna 
+( commit 13 ) [ MAINTENENCE ]  update desain 
+- update : menambah data untuk contack & sosmed 
+- update : menambah data projek ( portofolio sendir )
+- add : menambhakna TTD di halaman index 
+- update : penyesuikan Gelombang Sinus pada Static content kiri di index
+
 
 

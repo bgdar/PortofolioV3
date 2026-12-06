@@ -21,8 +21,8 @@ export const dataContact = [
   },
   // karena ini manual jadi apa yang di perlukan aja, utuk di maskan nantik
   {
-    clClass: "github",
-    judul: "Github",
+    clClass: "github-bgdar",
+    judul: "Github Bgdar",
     des: "",
     link: "https://github.com/bgdar",
     some_tag: "",
@@ -52,6 +52,14 @@ export const dataContact = [
     des: "platform dan komunitas kecerdasan buatan (AI) dijuluki sebagai 'GitHub untuk AI'",
     some_tag: "",
     isManual: false, // sementara falase , nantik buat fn nya
+  },
+  {
+    clClass: "github-nadhar",
+    judul: "Github Muhamamd Nadhar",
+    des: "",
+    link: "https://github.com/muhammadnadhar",
+    some_tag: "",
+    isManual: true,
   },
   {
     clClass: "duolingo",

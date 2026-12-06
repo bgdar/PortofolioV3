@@ -2,7 +2,13 @@ import "../scss/index.scss";
 
 import { chageBg, navbarBtnActive } from "./core/components.js";
 import { KarirData, daftarBulan, daftarHari } from "./data/index.js";
-import { waveDraw, cv, addTimeKarir, footer } from "./function/index.js";
+import {
+  waveDraw,
+  cv,
+  addTimeKarir,
+  footer,
+  animateSignatureOnLoad,
+} from "./function/index.js";
 
 import imgDar from "../assets/fr-dar.jpg"; // local , foto i'm lebih enak jika di deploy di satu tempat aja
 
@@ -32,7 +38,7 @@ const ctx = canvas.getContext("2d");
 const waveRight = {
   y: canvas.height / 2, // Posisi vertikal tengah gelombang
   length: 0.01, // Jarak antar lekukan gelombang (semakin kecil semakin lebar)
-  amplitude: 80, // Tinggi gelombang
+  amplitude: 78, // Tinggi gelombang
   frequency: 0.03, // Kecepatan gerak/looping gelombang
 };
 
@@ -195,6 +201,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   navbarBtnActive(btnMenuMobile, navbar);
+
+  // TTD
+  animateSignatureOnLoad();
+  // TTD
 
   // FOOTER section
   if (IsDesktop) {

@@ -143,34 +143,67 @@ main {
       position: relative;
       z-index: 5; // Layer di atas gambar
 
+      >* {
+        min-width: 0;
+      }
+
       @media (max-width: type.$MOBILE_VIEW) {
-        width: 92%; // Sedikit lebih ramping dari gambar agar pinggiran gambar tetap terlihat
-        margin-top: -65%; // Menarik item naik menutupi  bagian bawah gambar
         width: 100%;
+        margin-top: -65%; // Menarik item naik menutupi  bagian bawah gambar
         margin-left: 0; // Reset overlap di layar HP
-        grid-template-columns: repeat(1, 1fr);
+        max-width: 100%;
+        grid-template-columns: minmax(0, 1fr);
         gap: 15px;
 
         .pi,
         .profile,
         .email,
         .github,
+        .github-card,
+        #github,
         .whatsApp,
         .instagram,
         .message {
-          grid-column: span 1 !important;
+          grid-column: 1 / -1 !important;
+          width: 100%;
+          max-width: 100%;
+          min-width: 0;
         }
 
+        .github-card,
         #github {
           flex-direction: column;
+          align-items: center;
           text-align: center;
+          gap: 12px;
+
+          #gh-avatar {
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+          }
 
           .gh-info {
             align-items: center;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+
+            p,
+            h3 {
+              max-width: 100%;
+              overflow-wrap: break-word;
+              word-break: normal;
+            }
 
             h3 {
               justify-content: center;
             }
+          }
+
+          >h3 {
+            margin-left: 0;
+            justify-content: center;
           }
         }
       }
@@ -330,6 +363,8 @@ main {
           display: flex;
           flex-direction: column;
           gap: 4px;
+          min-width: 0;
+          flex: 1;
 
           h3 {
             justify-content: flex-start;

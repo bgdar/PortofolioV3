@@ -1,9 +1,8 @@
 /*
  * cnt : container yang akan di masukan data
  */
-async function getGitHubProfile(ctn, dataCur) {
+async function getGitHubProfile(ctn, username, dataCur) {
   try {
-    const username = "bgdar";
     const response = await fetch(`https://api.github.com/users/${username}`);
     const data = await response.json();
 
@@ -14,33 +13,24 @@ async function getGitHubProfile(ctn, dataCur) {
     h3Title.appendChild(iconTitle);
     h3Title.appendChild(document.createTextNode(dataCur.judul));
 
-    // Buat elemen pembungkus utama (div#github)
+    // Buat elemen pembungkus utama (.github-card + class dinamis)
     const githubContainer = document.createElement("div");
-    githubContainer.id = "github";
-    githubContainer.className = `piece ${dataCur.clClass || ""}`;
-    //  Buat elemen gambar avatar (img#gh-avatar)
+    githubContainer.id = `github-${username}`;
+    githubContainer.className = `piece github-card ${dataCur.clClass || ""}`; //  Buat elemen gambar avatar (img#gh-avatar)
     const avatarImg = document.createElement("img");
     avatarImg.id = "gh-avatar";
     avatarImg.alt = "Avatar";
 
     const ghInfoDiv = document.createElement("div");
     ghInfoDiv.className = "gh-info";
-
-    // Buat nama github (h3#gh-name)
     const ghName = document.createElement("h3");
     ghName.id = "gh-name";
-
-    // Buat bio github (p#gh-bio)
     const ghBio = document.createElement("p");
     ghBio.id = "gh-bio";
-
-    // Buat tautan github (a#gh-link)
     const ghLink = document.createElement("a");
     ghLink.id = "gh-link";
     ghLink.target = "_blank";
     ghLink.textContent = "Kunjungi Profil ";
-
-    // Buat elemen ikon untuk tautan
     const iconLink = document.createElement("i");
     iconLink.className = "ri-arrow-right-up-line";
     ghLink.appendChild(iconLink);
@@ -85,10 +75,14 @@ async function getGitHubProfile(ctn, dataCur) {
  */
 export async function generateSubContact(cnt, data) {
   if (data.isManual) {
-    if (data.clClass === "github") {
-      await getGitHubProfile(cnt, data);
-    } else if (data.clClass === "message") {
-      sendBox(cnt, data);
+    if (data.clClass === "github-bgdar") {
+      await getGitHubProfile(cnt, "bgdar", data);
+    } else if (data.clClass === "github-nadhar") {
+      await getGitHubProfile(cnt, "muhammadnadhar", data);
+
+      // else if (data.clClass === "message") {
+      // sendBox(cnt, data);
+      // }
     }
   } else {
     const manual = `
