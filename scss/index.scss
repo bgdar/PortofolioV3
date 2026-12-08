@@ -696,6 +696,113 @@ body {
         }
       }
 
+      div.favorit-setup {
+        @include components.box();
+        background-color: color.$card-bg;
+        width: 100%;
+        max-width: 740px;
+
+        .setup-header {
+          display: flex;
+          align-items: center;
+          gap: 0.65rem;
+          padding-bottom: 1rem;
+          margin-bottom: 1rem;
+          border-bottom: 1px solid color.$nebula-purple;
+
+          i {
+            font-size: 1.25rem;
+            color: color.$accent-blue;
+          }
+
+          h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: color.$text-primary;
+            letter-spacing: 0.3px;
+          }
+        }
+
+        .setup-list {
+          display: flex;
+          flex-direction: row; // Default Desktop: Horizontal
+          flex-wrap: wrap;
+          gap: 0.85rem;
+
+          @media (max-width: type.$MOBILE_VIEW) {
+            flex-direction: column; // Tampilan Mobile: Vertikal
+          }
+        }
+
+        .setup-item {
+          @include components.box();
+          flex: 1; // Membagi lebar secara merata saat horizontal di desktop
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          background-color: color.$black-space;
+          transition: all 0.25s ease;
+
+          &:hover {
+            background-color: color.$violet-soft;
+            border-color: color.$blue-light;
+            transform: translateY(-3px); // Mengangkat ke atas pada layout horizontal
+          }
+
+          @media (max-width: type.$MOBILE_VIEW) {
+            flex: none;
+            width: 100%;
+
+            &:hover {
+              transform: translateX(4px); // Geser ke kanan pada layout vertikal mobile
+            }
+          }
+
+          .icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            background-color: color.$deep-purple;
+            border: 1px solid color.$nebula-purple;
+
+            &.accent-blue {
+              color: color.$accent-blue;
+            }
+
+            &.accent-red {
+              color: color.$accent-red;
+            }
+
+            &.accent-neutral {
+              color: color.$text-primary;
+            }
+          }
+
+          .setup-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+
+            .setup-title {
+              font-size: 0.95rem;
+              font-weight: 600;
+              color: color.$text-primary;
+            }
+
+            .setup-desc {
+              font-size: 0.8rem;
+              color: color.$text-secondary;
+            }
+          }
+        }
+      }
+
       div#pejalanan {
         // background: color.$gradient-space;
         color: color.$text-primary;

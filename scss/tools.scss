@@ -82,11 +82,14 @@ body {
     color: color.$accent-white;
 
     span {
-      // Efek teks menyala / gradient planet pada kata kunci
-      background: linear-gradient(90deg, color.$accent-blue-soft, color.$accent-red-soft);
+      // background: linear-gradient(90deg, color.$accent-blue-soft, color.$accent-red-soft);
+      -webkit-text-stroke: 2px color.$accent-white;
+      background-color: color.$blue-mystic;
+      color: transparent;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
   }
 
   .subtitle {

@@ -1,8 +1,13 @@
-( commit 13 ) [ MAINTENENCE ]  update desain 
-- update : menambah data untuk contack & sosmed 
-- update : menambah data projek ( portofolio sendir )
-- add : menambhakna TTD di halaman index 
-- update : penyesuikan Gelombang Sinus pada Static content kiri di index
+( commit 14 ) [ MAINTENENCE ]  update desain 
+- add : menmabha beberapa data projeck dan contack
+= add : menambah TTD animation di index 
+- add : menambah Informasi Vafori Setup di Index
+- update : mengubah dan migrasi dari Effect Glow ( judul projek )
+- fix : penyesuian susunan github-card di contack
+
+
+
+
 
 
 

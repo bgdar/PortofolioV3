@@ -1,52 +1,6 @@
 import { ClassProjeckCardTech } from "../constan/projects.js";
 import { esc, getDirectDriveImg } from "../core/components.js";
 
-/**
- * tambah project berdasarkan data
- * projectName : array yang akan di berikan
- * projectGrid : grid container yang menampungnnya
- */
-// export function addProjects(projectName, projectGrid) {
-//   projectName.forEach((v) => {
-//     // buat `tech` mengelilingi element
-//     //
-//     // const cleanImgUrl = getDirectDriveImg(v.img); // sudah migrasi ke imgBB
-//
-//     const tmpl = `<div class="project-card">
-//   <div class="project-card__content">
-//
-//     <div class="project-card__des">
-//     <p class="project-card__name">${v.name}</p>
-//       <div class="project-card__actions">
-//         <a href="${v.repo}" target="_blank" class="btn-repo">
-//           <i class="ri-github-line"></i>
-//         </a>
-//       </div>
-//     </div>
-//
-//     <!--  inisialisasi  tambahkan --scroll-rot: 0deg; dan dll -->
-//     <div class=${ClassProjeckCardTech} data-des="${v.des}" img-path="${v.img}" data-total="${v.tech.length}" style="--total: ${v.tech.length}; --scroll-rot: 0deg;">
-//       ${v.tech
-//         .map(
-//           (t, i) => `
-//         <p class="elm"  data-original-index="${i}" style="--i: ${i + 1};">
-//
-//           <span class="tech-badge">
-//         <i class="${v.tech_icon[i]}" || "ri-code-line ></i>
-//           ${t}</span>
-//
-//         </p>
-//       `,
-//         )
-//         .join("")}
-//     </div>
-//   </div>
-// </div>`;
-//
-//     // style nya di tambhaakn berdasarkan nilai i untuk menentukan di mana letaknya
-//     projectGrid.innerHTML += tmpl;
-//   });
-// }
 export function addProjects(projectName, projectGrid) {
   if (!projectGrid) return;
 

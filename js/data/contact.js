@@ -36,6 +36,14 @@ export const dataContact = [
     link: "",
     isManual: false,
   },
+  {
+    clClass: "threads",
+    judul: "threads",
+    des: "@nadhar2005",
+    some_tag: "",
+    link: "https://www.threads.com/@nadhar2005",
+    isManual: false,
+  },
 
   {
     clClass: "cv",
@@ -45,6 +53,14 @@ export const dataContact = [
     link: "https://drive.google.com/file/d/15RTguYFUdoTw48Te9CqljC_T95q_-8Ee/view?usp=sharing",
     isManual: false,
   },
+  {
+    clClass: "code-war",
+    judul: "Code War",
+    link: "https://www.codewars.com/users/bgdar",
+    des: "platform latihan pemrograman daring tempat developer mengasah logika dan keterampilan coding lewat tantangan singkat bernama kata di berbagai bahasa pemrograman",
+    some_tag: "",
+    isManual: false,
+},
   {
     clClass: "hunggiface",
     judul: "Hunggiface",
